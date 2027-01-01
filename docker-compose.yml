@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:15
+    image: postgres:17
     restart: unless-stopped
     ports:
       - "5432:5432"
@@ -9,7 +9,7 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: sotw_dev
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres17_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d sotw_dev"]
       interval: 5s
@@ -17,7 +17,7 @@ services:
       retries: 10
 
   webapp:
-    image: node:20-alpine
+    image: node:24-alpine
     working_dir: /app
     command: sh -c "npm install && npm run dev"
     ports:
@@ -51,7 +51,7 @@ services:
         condition: service_healthy
 
   webapp-prod:
-    image: node:20-alpine
+    image: node:24-alpine
     working_dir: /app
     command: sh -c "npm install --include=dev && npm run build && npm start"
     profiles: ["test"]
@@ -73,7 +73,7 @@ services:
         condition: service_healthy
 
   db-test:
-    image: postgres:15
+    image: postgres:17
     profiles: ["e2e"]
     ports:
       - "5433:5432"
@@ -90,7 +90,7 @@ services:
       retries: 10
 
   webapp-e2e:
-    image: node:20-alpine
+    image: node:24-alpine
     working_dir: /app
     command: sh -c "npm install --include=dev && npx prisma generate && npx prisma migrate deploy && npx tsx prisma/seed-e2e.ts && npm run dev"
     profiles: ["e2e"]
@@ -113,7 +113,7 @@ services:
         condition: service_healthy
 
 volumes:
-  postgres_data:
+  postgres17_data:
   pgadmin_data:
   webapp_node_modules:
   webapp_prod_node_modules:
