@@ -33,7 +33,7 @@ model: opus
 
 スプリント完了後、**まず以下のチェックを実行してからエバリュエーターに引き渡す**。
 
-#### 引き渡し前チェック（Docker Node 20）
+#### 引き渡し前チェック（Docker Node 24）
 
 ```bash
 # TypeScript 型エラーゼロ確認
@@ -46,7 +46,7 @@ docker exec blog-webapp-1 sh -c "cd /app && npx eslint app/ lib/ --ext .ts,.tsx"
 - `tsc --noEmit` がエラーなしで完了すること
 - ESLint error が 0 件であること（warning も極力ゼロに）
 - どちらかが失敗した場合はその場で修正してから引き渡す
-- **注意**: `prisma generate` は Docker コンテナ内（Node 20）で実行すること。ホストの Node 18 では Prisma v7 の generate が失敗する
+- **注意**: `prisma generate` は Docker コンテナ内（Node 24）で実行すること。ホストの Node 18 では Prisma v7 の generate が失敗する
 
 以下の形式で `requirements/progress.md` に記録する：
 

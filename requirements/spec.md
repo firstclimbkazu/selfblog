@@ -40,7 +40,7 @@ GoTrue / PostgREST など Supabase Auth / REST レイヤーは使用しない。
 **構成:**
 ```
 Docker Compose
-├── db       PostgreSQL 15（ポート 5432）
+├── db       PostgreSQL 17（ポート 5432）
 └── studio   Supabase Studio（ポート 8080）
 
 Next.js dev server（ポート 3000）
@@ -50,7 +50,7 @@ Next.js dev server（ポート 3000）
 **機能:**
 - [ ] Docker Desktop のインストール確認
 - [ ] `docker-compose.yml` を作成し、以下の 2 サービスのみ定義する
-  - `db`：PostgreSQL 15（ポート 5432）
+  - `db`：PostgreSQL 17（ポート 5432）
   - `studio`：Supabase Studio（ポート 8080、`db` に接続）
 - [ ] `docker compose up` で 2 コンテナを起動する
 - [ ] Studio（`http://localhost:8080`）でテーブル・データを GUI 管理できることを確認する
@@ -322,7 +322,7 @@ Vercel に本番デプロイし、firstclimb.net でアクセスできる状態�
 
 | 用途 | ローカル | 本番（Vercel / Supabase cloud） |
 |---|---|---|
-| DB | Docker（PostgreSQL 15） | Supabase cloud（PostgreSQL） |
+| DB | Docker（PostgreSQL 17） | Supabase cloud（PostgreSQL） |
 | DB 管理 GUI | Docker（Supabase Studio） | Supabase cloud（Studio） |
 | DB アクセス | Prisma ORM（直接接続） | Prisma ORM（直接接続） |
 | 認証 | NextAuth.js + Google OAuth | NextAuth.js + Google OAuth |

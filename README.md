@@ -123,7 +123,7 @@ blog/
 ### 前提条件
 
 - Docker Desktop
-- Node.js 20+（ホスト側テスト実行時）
+- Node.js 24（ホスト側テスト実行時）
 
 ### 起動
 

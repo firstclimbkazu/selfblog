@@ -64,7 +64,7 @@ Playwright MCP を使って以下のカテゴリでテストを行う：
   - インフラ構成変更 → `docs/infra/system-architecture.drawio`
 - 未反映の場合は不合格とし、どのファイルの何を更新すべきか具体的に指示する
 
-#### F. 型安全性・Lintチェック（Docker Node 20 で実行）
+#### F. 型安全性・Lintチェック（Docker Node 24 で実行）
 
 ```bash
 # TypeScript 型エラーゼロ確認
@@ -77,7 +77,7 @@ docker exec blog-webapp-1 sh -c "cd /app && npx eslint app/ lib/ --ext .ts,.tsx"
 - `tsc --noEmit` がエラーなしで終了すること
 - ESLint error が 0 件であること（warning は要確認・記録）
 - `any` 型の暗黙的使用がないこと（`Prisma.XxxGetPayload<...>` パターンを推奨）
-- **注意**: `npx prisma generate` は Docker コンテナ内（Node 20）で実行すること。ホストの Node 18 では Prisma v7 の generate が失敗する
+- **注意**: `npx prisma generate` は Docker コンテナ内（Node 24）で実行すること。ホストの Node 18 では Prisma v7 の generate が失敗する
 
 ### 4. 評価基準
 
